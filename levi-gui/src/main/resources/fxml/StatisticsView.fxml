@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Statistik-Ansicht, von oben nach unten:
+    1. Datenquelle   2. Einstellungen und Aktionen   3. Ergebnis
+-->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.ehealth.levi.gui.controller.StatisticsController"
+      spacing="15">
+    <padding>
+        <Insets topRightBottomLeft="20"/>
+    </padding>
+
+    <!-- 1. Datenbank-Auswahl (identisch zur Konfiguration, per Binding synchron) -->
+    <GridPane hgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints/>
+        </columnConstraints>
+
+        <Label text="%config.database.name" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="statisticsDbListComboBox" editable="true" maxWidth="Infinity"
+                  GridPane.columnIndex="1"/>
+        <HBox spacing="6" GridPane.columnIndex="2">
+            <Button fx:id="statisticsDbListButton" text="%config.database.list" onAction="#onDbList"/>
+            <Button fx:id="statisticsDbTestButton" text="%config.database.test" onAction="#onDbTest"/>
+        </HBox>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- 2. Einstellungen und Aktionen -->
+    <VBox spacing="12">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="%statistics.type.label" minWidth="120"/>
+            <ComboBox fx:id="statisticsTypeComboBox" prefWidth="300"/>
+        </HBox>
+
+        <HBox fx:id="statisticsParamBox" spacing="10" alignment="CENTER_LEFT">
+            <Label text="%statistics.date.label" minWidth="120"/>
+            <ComboBox fx:id="statisticsReleaseComboBox" prefWidth="150"/>
+            <Label text="%statistics.languages.label">
+                <HBox.margin>
+                    <Insets left="20"/>
+                </HBox.margin>
+            </Label>
+            <CheckBox fx:id="statisticsLangDe" text="DE" selected="true"/>
+            <CheckBox fx:id="statisticsLangFr" text="FR" selected="true"/>
+            <CheckBox fx:id="statisticsLangIt" text="IT" selected="true"/>
+        </HBox>
+
+        <Separator/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="createStatisticsButton" text="%statistics.button.create"
+                    onAction="#createStatistics" style="-fx-font-weight: bold;"/>
+            <ProgressIndicator fx:id="statisticsProgressIndicator" prefWidth="22" prefHeight="22"
+                               visible="false"/>
+            <Label fx:id="statisticsStatusLabel" text="%statistics.status.idle"/>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- 3. Ergebnis: Plot-Auswahl, Export und Vorschau -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ComboBox fx:id="statisticsPlotComboBox" prefWidth="300" disable="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="exportStatisticsButton" text="%statistics.button.export"
+                    onAction="#exportStatistics" disable="true"/>
+        </HBox>
+
+        <ScrollPane fx:id="statisticsScrollPane" style="-fx-background-color: white;"
+                    fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS">
+            <StackPane minWidth="0">
+                <ImageView fx:id="statisticsImageView" preserveRatio="true" smooth="true"/>
+            </StackPane>
+        </ScrollPane>
+    </VBox>
+</VBox>

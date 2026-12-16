@@ -228,49 +228,10 @@
                 </ScrollPane>
             </Tab>
 
-            <!-- ==================== STATISTICS TAB ==================== -->
-            <Tab text="%statistics.title">
-                <VBox spacing="15" style="-fx-padding: 20;">
-
-                    <!-- Database Selection (1:1 identisch zur Konfiguration) -->
-                    <GridPane hgap="10" vgap="10">
-                        <columnConstraints>
-                            <ColumnConstraints minWidth="120" prefWidth="120"/>
-                            <ColumnConstraints hgrow="ALWAYS"/>
-                            <ColumnConstraints minWidth="100"/>
-                        </columnConstraints>
-
-                        <Label text="%config.database.name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <ComboBox fx:id="statisticsDbListComboBox" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                        <HBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                            <Button fx:id="statisticsDbListButton" text="%config.database.list"/>
-                            <Button fx:id="statisticsDbTestButton" text="%config.database.test"/>
-                        </HBox>
-                    </GridPane>
-
-                    <Separator/>
-                    
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-    <Label text="%statistics.type.label"/>
-    <ComboBox fx:id="statisticsTypeComboBox" prefWidth="280"/>
-</HBox>
-
-                    <!-- Statistics Controls & Output -->
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Button fx:id="createStatisticsButton" text="%statistics.button.create"
-                                onAction="#createStatistics" style="-fx-font-weight: bold;"/>
-                        <ComboBox fx:id="statisticsPlotComboBox" disable="true"/>
-                        <Button fx:id="exportStatisticsButton" text="%statistics.button.export"
-                                onAction="#exportStatistics" disable="true"/>
-                        <ProgressIndicator fx:id="statisticsProgressIndicator" prefWidth="24" prefHeight="24" visible="false"/>
-                        <Label fx:id="statisticsStatusLabel" text="%statistics.status.idle"/>
-                    </HBox>
-
-                    <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: white;">
-                        <ImageView fx:id="statisticsImageView" preserveRatio="true" fitWidth="800"/>
-                    </ScrollPane>
-                </VBox>
-            </Tab>
+                                <!-- Statistic Tab -->
+<Tab text="%statistics.title">
+    <fx:include fx:id="statistics" source="StatisticsView.fxml"/>
+</Tab>
 
         </TabPane>
     </center>
